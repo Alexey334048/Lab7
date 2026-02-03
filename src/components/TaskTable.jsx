@@ -1,6 +1,27 @@
-import React from 'react'
+import React,{useState} from 'react'
 
-const TaskTable=({tasks,onDelete,onUpdateStatus,isOverdue}) => {
+const TaskTable=({
+	tasks,
+	onDelete,
+	onUpdateStatus,
+	onUpdateDescription,
+	isOverdue
+}) => {
+	const [editingId,setEditingId]=useState(null)
+	const [value,setValue]=useState('')
+
+	const startEdit=task => {
+		setEditingId(task.id)
+		setValue(task.description)
+	}
+
+	const finishEdit=id => {
+		if(value.trim()) {
+			onUpdateDescription(id,value)
+		}
+		setEditingId(null)
+	}
+
 	return (
 		<table className="task-table">
 			<thead>
@@ -14,8 +35,20 @@ const TaskTable=({tasks,onDelete,onUpdateStatus,isOverdue}) => {
 
 			<tbody>
 				{tasks.map(task => (
-					<tr key={task.id} className="task-row">
-						<td>{task.description}</td>
+					<tr key={task.id}>
+						<td onClick={() => startEdit(task)}>
+							{editingId===task.id? (
+								<input
+									autoFocus
+									value={value}
+									onChange={e => setValue(e.target.value)}
+									onBlur={() => finishEdit(task.id)}
+									onKeyDown={e => e.key==='Enter'&&finishEdit(task.id)}
+								/>
+							):(
+								task.description
+							)}
+						</td>
 
 						<td>
 							<select
@@ -34,13 +67,13 @@ const TaskTable=({tasks,onDelete,onUpdateStatus,isOverdue}) => {
 						</td>
 
 						<td>
-							<button className="delete-btn" onClick={() => onDelete(task.id)}>🗑</button>
+							<button className="delete-btn" onClick={() => onDelete(task.id)}>
+								🗑
+							</button>
 						</td>
 					</tr>
 				))}
 			</tbody>
-
-
 		</table>
 	)
 }

@@ -23,7 +23,16 @@ const App=() => {
   }
 
   const updateStatus=(id,status) => {
-    setTasks(tasks.map(t => t.id===id? {...t,status}:t))
+    setTasks(tasks.map(t =>
+      t.id===id? {...t,status}:t
+    ))
+  }
+
+  // 🔹 ВАЖНО: обновление описания
+  const updateDescription=(id,description) => {
+    setTasks(tasks.map(t =>
+      t.id===id? {...t,description}:t
+    ))
   }
 
   const isOverdue=deadline => {
@@ -42,9 +51,15 @@ const App=() => {
   return (
     <div className="app">
       <header className="fixed-header">
-        <span onClick={() => setFilter('Все задачи')} className={filter==='Все задачи'? 'active':''}>Все задачи</span>
-        <span onClick={() => setFilter('Активные задачи')} className={filter==='Активные задачи'? 'active':''}>Активные задачи</span>
-        <span onClick={() => setFilter('Выполненные задачи')} className={filter==='Выполненные задачи'? 'active':''}>Выполненные задачи</span>
+        <span onClick={() => setFilter('Все задачи')} className={filter==='Все задачи'? 'active':''}>
+          Все задачи
+        </span>
+        <span onClick={() => setFilter('Активные задачи')} className={filter==='Активные задачи'? 'active':''}>
+          Активные задачи
+        </span>
+        <span onClick={() => setFilter('Выполненные задачи')} className={filter==='Выполненные задачи'? 'active':''}>
+          Выполненные задачи
+        </span>
       </header>
 
       <main className="main-content">
@@ -52,6 +67,7 @@ const App=() => {
           tasks={filteredTasks}
           onDelete={deleteTask}
           onUpdateStatus={updateStatus}
+          onUpdateDescription={updateDescription}
           isOverdue={isOverdue}
         />
 
