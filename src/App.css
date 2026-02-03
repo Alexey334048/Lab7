@@ -1,0 +1,233 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.fixed-header {
+    background: #FFDADA;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px;
+    font-size: small;
+}
+
+.fixed-header span {
+    cursor: pointer;
+}
+
+.fixed-header .active {
+    text-decoration: underline;
+}
+
+.main-content {
+    padding: 40px;
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.task-table th,
+.task-table td {
+    border: 1px solid #000;
+    padding: 12px;
+    text-align: center;
+}
+
+.task-table th:last-child,
+.task-table td:last-child {
+    border-top: none;
+    border-bottom: none;
+    border-right: none;
+    padding-left: 10px;
+    width: 50px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+/* Сужаем колонки Статус и Дедлайн */
+
+.task-table th:nth-child(2),
+.task-table td:nth-child(2) {
+    width: 220px;
+    /* колонка Статус */
+}
+
+.task-table th:nth-child(3),
+.task-table td:nth-child(3) {
+    width: 120px;
+    /* колонка Дедлайн */
+}
+
+.task-table th:nth-child(4),
+.task-table td:nth-child(4) {
+    width: 40px;
+    /* колонка Дедлайн */
+}
+
+.status {
+    padding: 6px;
+    font-weight: 600;
+}
+
+.status.Активная\ задача {
+    background: #FFBABACC;
+}
+
+.status.Задача\ выполнена {
+    background: #D0FFBA;
+}
+
+.status.Задача\ отменена {
+    background: #FFFEBACC;
+}
+
+.overdue {
+    color: red;
+    font-weight: 600;
+}
+
+h3 {
+    text-align: center;
+    margin: 0 0 50px 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* Стили кнопки удаления */
+
+.delete-btn {
+    background-color: #FFDADA;
+    /* розовый квадрат */
+    border: none;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    /* делаем иконку больше */
+    border-radius: 10px;
+    /* скругленные края квадрата */
+    transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+    /* эффект при наведении */
+}
+
+.add-task-wrapper {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.add-task-wrapper button {
+    background: #FFDADA;
+    border: none;
+    padding: 10px 24px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: white;
+    border: 2px solid #FFDADA;
+    padding: 24px;
+    width: 759px;
+    height: 449px;
+}
+
+.modal input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+    border: 2px solid #FFDADA;
+}
+
+.modal select {
+    width: 50%;
+    margin-top: 10px;
+    padding: 8px;
+}
+
+.modal button {
+    display: block;
+    /* чтобы margin auto сработал */
+    width: 50%;
+    margin: 10px auto 0;
+    /* сверху 10px, слева и справа авто для центрирования */
+    padding: 10px;
+    background-color: #FFDADA;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+
+/* ================= STATUS SELECT ================= */
+
+.status-select {
+    width: 70%;
+    padding: 6px;
+    font-weight: 600;
+    border: 1px solid #ffffff;
+}
+
+
+/* Цвет выбранного значения */
+
+.status-select.Активная\ задача {
+    background-color: #FFBABACC;
+}
+
+.status-select.Задача\ выполнена {
+    background-color: #D0FFBA;
+}
+
+.status-select.Задача\ отменена {
+    background-color: #FFFEBACC;
+}
+
+
+/* Цвета ВНУТРИ списка */
+
+.status-select option[value="Активная задача"] {
+    background-color: #FFBABACC;
+}
+
+.status-select option[value="Задача выполнена"] {
+    background-color: #D0FFBA;
+}
+
+.status-select option[value="Задача отменена"] {
+    background-color: #FFFEBACC;
+}
+
+
+/* Окрашивание всей строки по статусу */
+
+.status-select.Активная-задача {
+    background-color: #FFBABACC;
+}
+
+.status-select.Задача-выполнена {
+    background-color: #D0FFBA;
+}
+
+.status-select.Задача-отменена {
+    background-color: #FFFEBACC;
+}
